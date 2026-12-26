@@ -9,7 +9,7 @@
   const ago = d => { const s = (Date.now() - new Date(d)) / 1000, f = new Intl.RelativeTimeFormat('en', { numeric: 'auto' }); for (const [u, n] of [['year', 31536e3], ['month', 2592e3], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) if (s >= n) return f.format(-Math.floor(s / n), u); return 'just now'; };
   const link = (href, text, cls) => { const a = el('a', text, cls); a.href = href; return a; }, time = d => { const t = el('time', ago(d)); t.dateTime = d; return t; };
   const from = r => ({ name: r.name, about: r.description || '', lang: r.language, pushed: r.pushed_at, made: r.created_at, stars: r.stargazers_count, url: r.html_url, open: OPEN[r.name] || r.homepage || (r.has_pages ? SITE + r.name + '/' : '') });
-  let now = { repos: [], commits: [], days: {}, checked: 0 };
+  let base = { repos: [], last: {}, days: {} }, now = { ...base, checked: 0 };   // what the robot saved, and the same with GitHub's newest answer on top
   const ask = async path => { const r = await fetch('https://api.github.com/' + path, { headers: { Accept: 'application/vnd.github+json' } }); if (!r.ok) throw Error(r.status); return r.json(); };
   const put = o => { try { localStorage.github = JSON.stringify(o); } catch { } }, got = () => { try { return JSON.parse(localStorage.github); } catch { } };
 
@@ -26,20 +26,21 @@
     const block = $('#block'), weeks = innerWidth < 761 ? 16 : 34, end = new Date(); end.setHours(12, 0, 0, 0); const first = new Date(end); first.setDate(end.getDate() - end.getDay() - (weeks - 1) * 7); const cells = [], max = Math.max(1, ...Object.values(now.days)); let total = 0, lit = 0;
     for (let d = new Date(first); d <= end; d.setDate(d.getDate() + 1)) { const n = now.days[day(d)] || 0; total += n; if (n) lit++; const b = el('i'); b.style.setProperty('--l', n ? (.34 + .66 * Math.sqrt(n / max)).toFixed(2) : 0); b.dataset.t = `${d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long' })}: ${n ? n + (n > 1 ? ' commits' : ' commit') : 'nothing pushed'}`; if (n) b.className = 'lit'; cells.push(b); }
     block.style.setProperty('--w', weeks); block.replaceChildren(...cells); block.setAttribute('aria-label', `${total} commits on ${lit} days, from ${first.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })} until today`); $('#window').textContent = `${total} commits on ${lit} days. Press a square to see its day.`;
-    $('#news').replaceChildren(...now.commits.slice(0, 8).map(c => { const li = el('li'), a = link(c.url); a.append(el('b', c.title)); li.append(a, time(c.at), el('span', title(c.repo))); return li; }));
+    $('#news').replaceChildren(...repos.filter(r => now.last[r.name]).map(r => { const c = now.last[r.name], li = el('li'), a = link(r.open || r.url); a.append(el('b', c.title)); li.append(a, time(c.at), el('span', title(r.name))); return li; }));   // a line opens the project, never a single change
     $('#repos').replaceChildren(...repos.map(r => { const li = el('li'), h = el('h3', title(r.name)), p = el('p', r.about), m = el('p', [r.lang, 'updated ' + ago(r.pushed), r.stars ? r.stars + (r.stars > 1 ? ' stars' : ' star') : ''].filter(Boolean).join(', '), 'tech'), acts = el('p', null, 'acts'); if (r.open) acts.append(link(r.open, 'Open it', 'btn small')); acts.append(link(r.url, 'See the code', 'btn line small')); li.append(h, p, m, acts); return li; }));
   };
 
   // ---------- Getting ----------
-  const merge = (repos, commits) => { now.repos = repos.map(from); for (const c of commits) if (!now.commits.some(k => k.url === c.url)) { now.commits.push(c); const d = day(c.at); now.days[d] = (now.days[d] || 0) + 1; } now.commits.sort((a, b) => b.at.localeCompare(a.at)); now.checked = Date.now(); };
+  // shortcut: a change made before the saved copy but pushed after it shows up when the robot runs, at most 6 hours later
+  const merge = (repos, fresh) => { now = { ...base, repos: repos.map(from), last: { ...base.last }, days: { ...base.days }, checked: Date.now() }; for (const c of fresh) if (c.at > (base.saved || '')) { const d = day(c.at); now.days[d] = (now.days[d] || 0) + 1; if (!(now.last[c.repo]?.at > c.at)) now.last[c.repo] = c; } };
   const check = async () => {
     if (document.hidden) return; const old = got(); if (old && Date.now() - old.checked < EVERY - 5e3 && old.v === 2) { merge(old.repos, old.fresh); now.checked = old.checked; draw(); return; }
     try {
-      const repos = (await ask(`users/${USER}/repos?per_page=100&sort=pushed`)).filter(r => !r.fork), newest = now.commits[0]?.at || '', fresh = []; // only repos pushed after the saved copy need a second question
-      if ($('#gh')) for (const r of repos.filter(r => !HIDE.includes(r.name) && r.pushed_at > newest).slice(0, 3)) for (const c of await ask(`repos/${USER}/${r.name}/commits?per_page=30`).catch(() => [])) fresh.push({ repo: r.name, title: c.commit.message.split('\n')[0], at: c.commit.committer.date, url: c.html_url });
+      const repos = (await ask(`users/${USER}/repos?per_page=100&sort=pushed`)).filter(r => !r.fork), fresh = []; // only repos pushed after the saved copy need a second question
+      if ($('#gh')) for (const r of repos.filter(r => !HIDE.includes(r.name) && r.pushed_at > (base.saved || '')).slice(0, 3)) for (const c of await ask(`repos/${USER}/${r.name}/commits?per_page=30`).catch(() => [])) fresh.push({ repo: r.name, title: c.commit.message.split('\n')[0], at: c.commit.committer.date });
       const slim = repos.map(({ name, description, language, pushed_at, created_at, stargazers_count, html_url, homepage, has_pages }) => ({ name, description, language, pushed_at, created_at, stargazers_count, html_url, homepage, has_pages })); merge(slim, fresh); put({ v: 2, checked: now.checked, repos: slim, fresh }); draw();
     } catch { draw(); }   // GitHub is busy or offline: the saved copy stays
   };
   const block = $('#block'); if (block) { const say = e => { const t = e.target.dataset?.t; if (t) $('#window').textContent = t; }; block.addEventListener('pointerover', say); block.addEventListener('click', say); }
-  fetch('github.json').then(r => r.json()).then(s => { now = { ...s, checked: 0 }; draw(); }).catch(() => { }).finally(() => { check(); setInterval(check, EVERY); setInterval(draw, 60e3); document.addEventListener('visibilitychange', check); });
+  fetch('github.json').then(r => r.json()).then(s => { base = { ...base, ...s }; now = { ...base, checked: 0 }; draw(); }).catch(() => { }).finally(() => { check(); setInterval(check, EVERY); setInterval(draw, 60e3); document.addEventListener('visibilitychange', check); });
 })();

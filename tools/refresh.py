@@ -2,6 +2,7 @@
 import datetime, json, os, urllib.error, urllib.request
 USER = 'swastik87871-cell'; HIDE = {USER, 'swastik-portfolio', 'demo'}; HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OPEN = {'forge-os': 'demo/live/forge/'}   # the others are at their own name
+SINCE = '2026-12-26T18:30:00Z'   # the night this page went public. Newer changes are listed by title, older ones are only counted
 
 
 def ask(path):
@@ -14,19 +15,19 @@ def ask(path):
         raise
 
 
-repos, commits, days = [], [], {}
+repos, last, days = [], {}, {}
 for r in ask(f'users/{USER}/repos?per_page=100&sort=pushed'):
     if r['fork'] or r['private'] or r['name'] in HIDE: continue
     n = r['name']; site = f'https://{USER}.github.io/'
     repos.append({'name': n, 'about': r['description'] or '', 'lang': r['language'], 'pushed': r['pushed_at'], 'made': r['created_at'], 'stars': r['stargazers_count'], 'url': r['html_url'],
                   'open': site + OPEN[n] if n in OPEN else r['homepage'] or (site + n + '/' if r['has_pages'] else '')})
-    for c in ask(f'repos/{USER}/{n}/commits?per_page=100'):   # titles and dates only, never names or email addresses
-        at = c['commit']['committer']['date']; commits.append({'repo': n, 'title': c['commit']['message'].split('\n')[0], 'at': at, 'url': c['html_url']})
+    for c in ask(f'repos/{USER}/{n}/commits?per_page=100'):   # titles and dates only, never names, email addresses or links to a single change
+        at = c['commit']['committer']['date']
+        if at > max(SINCE, last.get(n, {}).get('at', '')): last[n] = {'title': c['commit']['message'].split('\n')[0], 'at': at}
         d = (datetime.datetime.fromisoformat(at.replace('Z', '+00:00')) + datetime.timedelta(hours=5, minutes=30)).date().isoformat(); days[d] = days.get(d, 0) + 1   # days in India
-commits.sort(key=lambda c: c['at'], reverse=True)
 me = ask(f'users/{USER}')   # kept only so that a new bio, link or photo brings a new picture. Never the name: it can hold my second name
 with urllib.request.urlopen(me['avatar_url'], timeout=30) as r: photo = r.headers['Last-Modified']
-path = os.path.join(HERE, 'github.json'); new = {'me': {'bio': me['bio'], 'location': me['location'], 'link': me['blog'], 'photo': photo}, 'repos': repos, 'commits': commits[:40], 'days': dict(sorted(days.items()))}
+path = os.path.join(HERE, 'github.json'); new = {'me': {'bio': me['bio'], 'location': me['location'], 'link': me['blog'], 'photo': photo}, 'repos': repos, 'last': last, 'days': dict(sorted(days.items()))}
 try: old = json.load(open(path, encoding='utf-8'))
 except (OSError, ValueError): old = {}
 stamp = datetime.datetime.now(datetime.timezone.utc); age = (stamp - datetime.datetime.fromisoformat(old['saved'].replace('Z', '+00:00'))).days if old.get('saved') else 99
