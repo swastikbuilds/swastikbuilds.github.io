@@ -17,7 +17,7 @@
     for (let i = 0; i < n * m; i++) { const e = document.createElement('i'); e.style.setProperty('--d', Math.hypot(i % n + .5 - x / innerWidth * n, (i / n | 0) + .5 - y / innerHeight * m) * 16 + 'ms'); w.append(e); } document.body.append(w); setTimeout(then, 430);
   };
   document.addEventListener('click', e => {
-    const a = e.target.closest('a[data-app][href]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || calm || top !== self) return;
+    const a = e.target.closest('a[data-app][href]'); if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || calm || top !== self || !a.protocol.startsWith('http')) return;   // insta.js may just have turned it into a way out of Instagram
     e.preventDefault(); const r = a.getBoundingClientRect(); wipe(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2, getComputedStyle(a).getPropertyValue('--c') || '#C9FF2E', () => { location.href = a.href; });
   });
   addEventListener('pageshow', e => { if (e.persisted) $$('.wipe').forEach(w => w.remove()); });
