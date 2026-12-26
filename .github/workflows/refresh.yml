@@ -3,9 +3,9 @@ on:
   schedule:
     - cron: '23 1,7,13,19 * * *'
   workflow_dispatch:
-  push:   # a change to this file is tried at once
+  push:   # a change to the robot itself is tried at once
     branches: [main]
-    paths: ['.github/workflows/refresh.yml']
+    paths: ['.github/workflows/refresh.yml', 'tools/**']
 permissions:
   contents: write
   pages: write
