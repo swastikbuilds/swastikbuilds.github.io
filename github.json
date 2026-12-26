@@ -1,11 +1,31 @@
 {
- "saved": "2026-12-26T19:34:59Z",
+ "saved": "2026-12-26T20:29:06Z",
  "me": {
   "bio": "7 apps live. 1 exam to beat: JEE 2028. I build with Python and JavaScript, learn AI/ML and LLMs, and edit videos in between.",
   "location": "India",
   "photo": "Thu, 24 Dec 2026 23:58:37 GMT"
  },
  "repos": [
+  {
+   "name": "autosub",
+   "about": "Automatic captions for your videos. Free, no sign-up, runs in the browser.",
+   "lang": "Python",
+   "pushed": "2026-12-26T20:11:44Z",
+   "made": "2026-12-15T14:17:15Z",
+   "stars": 1,
+   "url": "https://github.com/swastik87871-cell/autosub",
+   "open": "https://swastik87871-cell.github.io/autosub/"
+  },
+  {
+   "name": "forge-os",
+   "about": "Local-first study and life planner for JEE students. Runs on your own laptop; your data stays private.",
+   "lang": "Python",
+   "pushed": "2026-12-26T20:11:44Z",
+   "made": "2026-12-16T06:21:48Z",
+   "stars": 0,
+   "url": "https://github.com/swastik87871-cell/forge-os",
+   "open": "https://swastik87871-cell.github.io/demo/live/forge/"
+  },
   {
    "name": "mistake-log",
    "about": "JEE mistake log with spaced revision and weak-spot stats. Free, no sign-up, runs in the browser.",
@@ -15,16 +35,6 @@
    "stars": 1,
    "url": "https://github.com/swastik87871-cell/mistake-log",
    "open": "https://swastik87871-cell.github.io/mistake-log/"
-  },
-  {
-   "name": "autosub",
-   "about": "",
-   "lang": "Python",
-   "pushed": "2026-12-24T22:32:40Z",
-   "made": "2026-12-15T14:17:15Z",
-   "stars": 1,
-   "url": "https://github.com/swastik87871-cell/autosub",
-   "open": "https://swastik87871-cell.github.io/autosub/"
   },
   {
    "name": "heat-risk",
@@ -47,16 +57,6 @@
    "open": "https://swastik87871-cell.github.io/rank-compass/"
   },
   {
-   "name": "forge-os",
-   "about": "Local-first study and life planner for JEE students. Runs on your own laptop; your data stays private.",
-   "lang": "Python",
-   "pushed": "2026-12-16T18:52:24Z",
-   "made": "2026-12-16T06:21:48Z",
-   "stars": 0,
-   "url": "https://github.com/swastik87871-cell/forge-os",
-   "open": "https://swastik87871-cell.github.io/demo/live/forge/"
-  },
-  {
    "name": "mistake-log-server",
    "about": "JEE mistake log with spaced revision: Flask + SQLite backend with accounts, JSON API and tests",
    "lang": "Python",
@@ -68,6 +68,18 @@
   }
  ],
  "commits": [
+  {
+   "repo": "forge-os",
+   "title": "Link to the online version",
+   "at": "2026-12-26T20:11:07Z",
+   "url": "https://github.com/swastik87871-cell/forge-os/commit/d36fd24ba794a7f5dd2d1d3ceebec78446117ee1"
+  },
+  {
+   "repo": "autosub",
+   "title": "Link to the online version",
+   "at": "2026-12-26T20:11:04Z",
+   "url": "https://github.com/swastik87871-cell/autosub/commit/81816e65aa2d16640a9172eb0efd25a24098ea4b"
+  },
   {
    "repo": "mistake-log",
    "title": "Shorten a line in the README",
@@ -295,18 +307,6 @@
    "title": "Heat Risk India v1: core rules, CLI, web app, tests, validation",
    "at": "2026-12-15T15:01:07Z",
    "url": "https://github.com/swastik87871-cell/heat-risk/commit/62db1f82a5932d28582c948486220d645fa675e1"
-  },
-  {
-   "repo": "rank-compass",
-   "title": "Add live site link",
-   "at": "2026-12-15T14:58:21Z",
-   "url": "https://github.com/swastik87871-cell/rank-compass/commit/45060c35bd02804e33e84c6703f28940ad52260d"
-  },
-  {
-   "repo": "rank-compass",
-   "title": "Make the scraper readable, explain it in the guide, add requests to requirements",
-   "at": "2026-12-15T14:50:11Z",
-   "url": "https://github.com/swastik87871-cell/rank-compass/commit/b626e1c48a54286ea520530279247674364a5189"
   }
  ],
  "days": {
@@ -314,6 +314,7 @@
   "2026-12-16": 1,
   "2026-12-24": 1,
   "2026-12-25": 4,
-  "2026-12-26": 1
+  "2026-12-26": 1,
+  "2026-12-27": 2
  }
 }
