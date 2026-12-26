@@ -29,7 +29,7 @@ const Me = (() => {
     const from = seen ? { x, y, s } : { x: p.x + (p.x > innerWidth / 2 ? -300 : 300), y: y < scrollY ? scrollY - 10 : scrollY + innerHeight + 36 * p.s, s: p.s };
     trip = { from, to: p, t: 0, T: quick || clamp(Math.hypot(p.x - from.x, p.y - from.y) / 1500, .5, 1.05), dir: p.x < from.x ? -1 : 1, quick }; mode = 'trip'; root.classList.add('gone'); api.left?.();
   };
-  const arrive = p => { root.classList.toggle('gone', !p.top); squash = .74; sv = 0; api.land?.(p); if (p.say && !p.el?.dataset.told) { p.el.dataset.told = 1; setTimeout(() => goal?.el === p.el && mode === 'stay' && !act && y > scrollY && y - 34 * s < scrollY + innerHeight && talk(p.say), calm ? 0 : p.top ? 1100 : 260); } };
+  const arrive = p => { root.classList.toggle('gone', !p.top); squash = calm ? 1 : .74; sv = 0; dirty = true; api.land?.(p); if (p.say && !p.el?.dataset.told) { p.el.dataset.told = 1; setTimeout(() => goal?.el === p.el && mode === 'stay' && !act && y > scrollY && y - 34 * s < scrollY + innerHeight && talk(p.say), calm ? 0 : p.top ? 1100 : 260); } };
 
   // ---------- Words ----------
   let typing = 0;
