@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-27T07:24:17Z",
+ "saved": "2026-12-27T18:30:35Z",
  "me": {
   "bio": "7 apps live. 1 exam to beat: JEE 2028. I build with Python and JavaScript, learn AI/ML and LLMs, and edit videos in between.",
   "location": "India",
@@ -11,7 +11,7 @@
    "name": "heat-risk",
    "about": "7-day heat-stress outlook for India as a Python package and CLI: heat index, wet-bulb, IMD heat-wave rules and safer outdoor hours.",
    "lang": "JavaScript",
-   "pushed": "2026-12-26T22:39:29Z",
+   "pushed": "2026-12-27T12:46:28Z",
    "made": "2026-12-15T15:07:16Z",
    "stars": 1,
    "url": "https://github.com/swastik87871-cell/heat-risk",
@@ -21,11 +21,31 @@
    "name": "mistake-log",
    "about": "JEE mistake log with spaced revision and weak-spot stats. Free, no sign-up, runs in the browser.",
    "lang": "JavaScript",
-   "pushed": "2026-12-26T22:39:23Z",
+   "pushed": "2026-12-27T12:37:36Z",
    "made": "2026-12-15T14:23:21Z",
    "stars": 1,
    "url": "https://github.com/swastik87871-cell/mistake-log",
    "open": "https://swastik87871-cell.github.io/mistake-log/"
+  },
+  {
+   "name": "rank-compass",
+   "about": "JoSAA seat predictor from official closing ranks (IIT, NIT, IIIT, GFTI), backtested",
+   "lang": "Python",
+   "pushed": "2026-12-27T12:37:11Z",
+   "made": "2026-12-15T14:56:54Z",
+   "stars": 1,
+   "url": "https://github.com/swastik87871-cell/rank-compass",
+   "open": "https://swastik87871-cell.github.io/rank-compass/"
+  },
+  {
+   "name": "mistake-log-server",
+   "about": "JEE mistake log with spaced revision: Flask + SQLite backend with accounts, JSON API and tests",
+   "lang": "Python",
+   "pushed": "2026-12-27T12:36:42Z",
+   "made": "2026-12-15T14:44:48Z",
+   "stars": 1,
+   "url": "https://github.com/swastik87871-cell/mistake-log-server",
+   "open": ""
   },
   {
    "name": "autosub",
@@ -38,16 +58,6 @@
    "open": "https://swastik87871-cell.github.io/autosub/"
   },
   {
-   "name": "rank-compass",
-   "about": "JoSAA seat predictor from official closing ranks (IIT, NIT, IIIT, GFTI), backtested",
-   "lang": "Python",
-   "pushed": "2026-12-26T22:22:56Z",
-   "made": "2026-12-15T14:56:54Z",
-   "stars": 1,
-   "url": "https://github.com/swastik87871-cell/rank-compass",
-   "open": "https://swastik87871-cell.github.io/rank-compass/"
-  },
-  {
    "name": "forge-os",
    "about": "Local-first study and life planner for JEE students. Runs on your own laptop; your data stays private.",
    "lang": "Python",
@@ -56,16 +66,6 @@
    "stars": 0,
    "url": "https://github.com/swastik87871-cell/forge-os",
    "open": "https://swastik87871-cell.github.io/demo/live/forge/"
-  },
-  {
-   "name": "mistake-log-server",
-   "about": "JEE mistake log with spaced revision: Flask + SQLite backend with accounts, JSON API and tests",
-   "lang": "Python",
-   "pushed": "2026-12-15T14:45:08Z",
-   "made": "2026-12-15T14:44:48Z",
-   "stars": 1,
-   "url": "https://github.com/swastik87871-cell/mistake-log-server",
-   "open": ""
   }
  ],
  "last": {
@@ -77,13 +77,13 @@
    "title": "Say how to try it",
    "at": "2026-12-26T22:38:27Z"
   },
-  "autosub": {
-   "title": "Link to the online version",
-   "at": "2026-12-26T20:11:04Z"
-  },
   "rank-compass": {
    "title": "Add a way back to the portfolio",
    "at": "2026-12-26T22:22:09Z"
+  },
+  "autosub": {
+   "title": "Link to the online version",
+   "at": "2026-12-26T20:11:04Z"
   },
   "forge-os": {
    "title": "Link to the online version",
@@ -94,8 +94,7 @@
   "2026-12-15": 40,
   "2026-12-16": 1,
   "2026-12-24": 1,
-  "2026-12-25": 4,
-  "2026-12-26": 1,
+  "2026-12-25": 3,
   "2026-12-27": 10
  }
 }
