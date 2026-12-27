@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-26T22:32:46Z",
+ "saved": "2026-12-27T07:24:17Z",
  "me": {
   "bio": "7 apps live. 1 exam to beat: JEE 2028. I build with Python and JavaScript, learn AI/ML and LLMs, and edit videos in between.",
   "location": "India",
@@ -11,11 +11,21 @@
    "name": "heat-risk",
    "about": "7-day heat-stress outlook for India as a Python package and CLI: heat index, wet-bulb, IMD heat-wave rules and safer outdoor hours.",
    "lang": "JavaScript",
-   "pushed": "2026-12-26T22:24:55Z",
+   "pushed": "2026-12-26T22:39:29Z",
    "made": "2026-12-15T15:07:16Z",
    "stars": 1,
    "url": "https://github.com/swastik87871-cell/heat-risk",
    "open": "https://swastik87871-cell.github.io/heat-risk/"
+  },
+  {
+   "name": "mistake-log",
+   "about": "JEE mistake log with spaced revision and weak-spot stats. Free, no sign-up, runs in the browser.",
+   "lang": "JavaScript",
+   "pushed": "2026-12-26T22:39:23Z",
+   "made": "2026-12-15T14:23:21Z",
+   "stars": 1,
+   "url": "https://github.com/swastik87871-cell/mistake-log",
+   "open": "https://swastik87871-cell.github.io/mistake-log/"
   },
   {
    "name": "autosub",
@@ -36,16 +46,6 @@
    "stars": 1,
    "url": "https://github.com/swastik87871-cell/rank-compass",
    "open": "https://swastik87871-cell.github.io/rank-compass/"
-  },
-  {
-   "name": "mistake-log",
-   "about": "JEE mistake log with spaced revision and weak-spot stats. Free, no sign-up, runs in the browser.",
-   "lang": "JavaScript",
-   "pushed": "2026-12-26T22:22:24Z",
-   "made": "2026-12-15T14:23:21Z",
-   "stars": 1,
-   "url": "https://github.com/swastik87871-cell/mistake-log",
-   "open": "https://swastik87871-cell.github.io/mistake-log/"
   },
   {
    "name": "forge-os",
@@ -70,8 +70,12 @@
  ],
  "last": {
   "heat-risk": {
-   "title": "Add a way back to the portfolio",
-   "at": "2026-12-26T22:22:09Z"
+   "title": "Point to the website",
+   "at": "2026-12-26T22:38:26Z"
+  },
+  "mistake-log": {
+   "title": "Say how to try it",
+   "at": "2026-12-26T22:38:27Z"
   },
   "autosub": {
    "title": "Link to the online version",
@@ -80,10 +84,6 @@
   "rank-compass": {
    "title": "Add a way back to the portfolio",
    "at": "2026-12-26T22:22:09Z"
-  },
-  "mistake-log": {
-   "title": "Add an example to try, a way back, and a hint for visitors from Instagram",
-   "at": "2026-12-26T22:22:08Z"
   },
   "forge-os": {
    "title": "Link to the online version",
@@ -96,6 +96,6 @@
   "2026-12-24": 1,
   "2026-12-25": 4,
   "2026-12-26": 1,
-  "2026-12-27": 8
+  "2026-12-27": 10
  }
 }
