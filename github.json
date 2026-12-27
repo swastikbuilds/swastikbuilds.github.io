@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-27T18:30:35Z",
+ "saved": "2026-12-27T22:57:50Z",
  "me": {
   "bio": "7 apps live. 1 exam to beat: JEE 2028. I build with Python and JavaScript, learn AI/ML and LLMs, and edit videos in between.",
   "location": "India",
@@ -7,6 +7,16 @@
   "photo": "Thu, 24 Dec 2026 23:58:37 GMT"
  },
  "repos": [
+  {
+   "name": "autosub",
+   "about": "Automatic captions for your videos. Free, no sign-up, runs in the browser.",
+   "lang": "Python",
+   "pushed": "2026-12-27T19:17:03Z",
+   "made": "2026-12-15T14:17:15Z",
+   "stars": 1,
+   "url": "https://github.com/swastik87871-cell/autosub",
+   "open": "https://swastik87871-cell.github.io/autosub/"
+  },
   {
    "name": "heat-risk",
    "about": "7-day heat-stress outlook for India as a Python package and CLI: heat index, wet-bulb, IMD heat-wave rules and safer outdoor hours.",
@@ -48,16 +58,6 @@
    "open": ""
   },
   {
-   "name": "autosub",
-   "about": "Automatic captions for your videos. Free, no sign-up, runs in the browser.",
-   "lang": "Python",
-   "pushed": "2026-12-26T22:24:17Z",
-   "made": "2026-12-15T14:17:15Z",
-   "stars": 1,
-   "url": "https://github.com/swastik87871-cell/autosub",
-   "open": "https://swastik87871-cell.github.io/autosub/"
-  },
-  {
    "name": "forge-os",
    "about": "Local-first study and life planner for JEE students. Runs on your own laptop; your data stays private.",
    "lang": "Python",
@@ -69,6 +69,10 @@
   }
  ],
  "last": {
+  "autosub": {
+   "title": "Fix long subtitle lines, a crash on text without spaces, and late errors",
+   "at": "2026-12-27T18:43:34Z"
+  },
   "heat-risk": {
    "title": "Point to the website",
    "at": "2026-12-26T22:38:26Z"
@@ -81,10 +85,6 @@
    "title": "Add a way back to the portfolio",
    "at": "2026-12-26T22:22:09Z"
   },
-  "autosub": {
-   "title": "Link to the online version",
-   "at": "2026-12-26T20:11:04Z"
-  },
   "forge-os": {
    "title": "Link to the online version",
    "at": "2026-12-26T20:11:07Z"
@@ -95,6 +95,7 @@
   "2026-12-16": 1,
   "2026-12-24": 1,
   "2026-12-25": 3,
-  "2026-12-27": 10
+  "2026-12-27": 10,
+  "2026-12-28": 1
  }
 }
